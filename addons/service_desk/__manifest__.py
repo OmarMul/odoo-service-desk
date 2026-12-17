@@ -1,0 +1,25 @@
+{
+    "name": "Service Desk",
+    "version": "20.0.1.0.0",
+    "category": "Services",
+    "summary": "Repair service desk ticket management",
+    "author": "Omar Yasser",
+    "license": "Other OSI approved licence",
+    "depends": ["base"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.access.csv",
+        "data/sequence.xml",
+        "views/device_category_views.xml",
+        "views/device_views.xml",
+        "views/technician_views.xml",
+        "views/res_partner_views.xml",
+        "views/ticket_views.xml",
+        "views/menus.xml",
+    ],
+    "demo": [
+        "demo/demo.xml",
+    ],
+    "installable": True,
+    "application": True,
+}

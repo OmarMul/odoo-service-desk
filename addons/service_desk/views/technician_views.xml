@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_technician_list" model="ir.ui.view">
+        <field name="name">service.desk.technician.list</field>
+        <field name="model">service.desk.technician</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="skill_category_ids" widget="many2many_tags"/>
+                <field name="active_ticket_count"/>
+                <field name="max_concurrent_tickets"/>
+            </list></field>
+    </record>
+    <record id="view_technician_form" model="ir.ui.view">
+        <field name="name">service.desk.technician.form</field>
+        <field name="model">service.desk.technician</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="user_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="skill_category_ids" widget="many2many_tags"/>
+                            <field name="max_concurrent_tickets"/>
+                            <field name="active_ticket_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Assigned Tickets">
+                            <field name="ticket_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="view_technician_search" model="ir.ui.view">
+        <field name="name">service.desk.technician.search</field>
+        <field name="model">service.desk.technician</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search></field>
+    </record>
+    <record id="action_technician" model="ir.actions.act_window">
+        <field name="name">Technicians</field>
+        <field name="res_model">service.desk.technician</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

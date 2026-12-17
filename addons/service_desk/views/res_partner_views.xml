@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_service_desk" model="ir.ui.view">
+        <field name="name">res.partner.form.service.desk</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page name="service_desk" string="Service Desk">
+                    <group>
+                        <field name="device_count"/>
+                        <field name="ticket_count"/>
+                    </group>
+                    <group string="Devices">
+                        <field name="device_ids" nolabel="1"/>
+                    </group>
+                    <group string="Tickets">
+                        <field name="ticket_ids" nolabel="1" readonly="1"/>
+                    </group>
+                </page>
+            </xpath></field>
+    </record>
+</odoo>

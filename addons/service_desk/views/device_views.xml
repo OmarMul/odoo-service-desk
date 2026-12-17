@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_device_list" model="ir.ui.view">
+        <field name="name">service.desk.device.list</field>
+        <field name="model">service.desk.device</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="category_id"/>
+                <field name="partner_id"/>
+                <field name="under_warranty"/>
+                <field name="ticket_count"/>
+            </list></field>
+    </record>
+    <record id="view_device_form" model="ir.ui.view">
+        <field name="name">service.desk.device.form</field>
+        <field name="model">service.desk.device</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="serial_number"/>
+                            <field name="category_id"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="purchase_date"/>
+                            <field name="warranty_expiry"/>
+                            <field name="under_warranty"/>
+                            <field name="ticket_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tickets">
+                            <field name="ticket_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="view_device_search" model="ir.ui.view">
+        <field name="name">service.desk.device.search</field>
+        <field name="model">service.desk.device</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="partner_id"/>
+                <field name="category_id"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search></field>
+    </record>
+    <record id="action_device" model="ir.actions.act_window">
+        <field name="name">Devices</field>
+        <field name="res_model">service.desk.device</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

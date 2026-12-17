@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_device_category_list" model="ir.ui.view">
+        <field name="name">service.desk.device.category.list</field>
+        <field name="model">service.desk.device.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="complete_name"/>
+                <field name="parent_id"/>
+            </list></field>
+    </record>
+    <record id="view_device_category_form" model="ir.ui.view">
+        <field name="name">service.desk.device.category.form</field>
+        <field name="model">service.desk.device.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="parent_id"/>
+                        <field name="complete_name" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Subcategories">
+                            <field name="child_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="view_device_category_search" model="ir.ui.view">
+        <field name="name">service.desk.device.category.search</field>
+        <field name="model">service.desk.device.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="complete_name"/>
+            </search></field>
+    </record>
+    <record id="action_device_category" model="ir.actions.act_window">
+        <field name="name">Device Categories</field>
+        <field name="res_model">service.desk.device.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

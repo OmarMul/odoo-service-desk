@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_service_desk_root"
+              name="Service Desk"
+              sequence="10"
+              groups="group_service_desk_customer_service,group_service_desk_technician,group_service_desk_manager"/>
+    <menuitem id="menu_service_desk_tickets"
+              name="Tickets"
+              parent="menu_service_desk_root"
+              action="action_ticket"
+              sequence="10"/>
+    <menuitem id="menu_service_desk_devices"
+              name="Devices"
+              parent="menu_service_desk_root"
+              action="action_device"
+              sequence="20"/>
+    <menuitem id="menu_service_desk_technicians"
+              name="Technicians"
+              parent="menu_service_desk_root"
+              action="action_technician"
+              sequence="30"/>
+    <menuitem id="menu_service_desk_config"
+              name="Configuration"
+              parent="menu_service_desk_root"
+              sequence="90"
+              groups="group_service_desk_manager"/>
+    <menuitem id="menu_service_desk_categories"
+              name="Device Categories"
+              parent="menu_service_desk_config"
+              action="action_device_category"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">service.desk.ticket.list</field>
+        <field name="model">service.desk.ticket</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_overdue">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="device_id"/>
+                <field name="category_id"/>
+                <field name="technician_id"/>
+                <field name="priority" widget="priority"/>
+                <field name="state" widget="badge"/>
+                <field name="deadline"/>
+                <field name="is_overdue" column_invisible="1"/>
+            </list></field>
+    </record>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">service.desk.ticket.form</field>
+        <field name="model">service.desk.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="reference"/>
+                        </h1>
+                        <h2>
+                            <field name="name" placeholder="Ticket subject..."/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="device_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group>
+                            <field name="technician_id"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="deadline"/>
+                            <field name="is_overdue"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Describe the reported fault..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form></field>
+    </record>
+    <record id="view_ticket_kanban" model="ir.ui.view">
+        <field name="name">service.desk.ticket.kanban</field>
+        <field name="model">service.desk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="state"/>
+                <field name="priority"/>
+                <field name="is_overdue"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold">
+                            <field name="reference"/> - 
+                            
+                            <field name="name"/>
+                        </div>
+                        <div class="text-muted">
+                            <field name="partner_id"/> · 
+                            
+                            <field name="device_id"/>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <field name="priority" widget="priority"/>
+                            <field name="technician_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban></field>
+    </record>
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">service.desk.ticket.search</field>
+        <field name="model">service.desk.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="device_id"/>
+                <field name="technician_id"/>
+                <filter name="open_tickets" string="Open" domain="[('state', 'not in', ('done', 'cancelled'))]"/>
+                <filter name="urgent_tickets" string="Urgent" domain="[('priority', '=', '3')]"/>
+                <group>
+                    <filter name="group_state" string="Stage" context="{'group_by': 'state'}"/>
+                    <filter name="group_technician" string="Technician" context="{'group_by': 'technician_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search></field>
+    </record>
+    <record id="action_ticket" model="ir.actions.act_window">
+        <field name="name">Tickets</field>
+        <field name="res_model">service.desk.ticket</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>
