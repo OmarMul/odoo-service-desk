@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_ticket_repair" model="ir.actions.report">
+        <field name="name">Repair Report</field>
+        <field name="model">service.desk.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">service_desk.report_ticket_repair</field>
+        <field name="print_report_name">'Repair Report - %s' % (object.reference)</field>
+        <field name="binding_model_id" ref="model_service_desk_ticket"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_ticket_repair">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="mb-4">
+                            <h2>
+                                Repair Report: 
+                                <span t-field="o.reference"/>
+                            </h2>
+                            <p class="text-muted">
+                                Subject: 
+                                <span t-field="o.name"/>
+                            </p>
+                        </div>
+                        <table class="table table-sm table-bordered mb-4">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 25%">Customer</th>
+                                    <td>
+                                        <span t-field="o.partner_id"/>
+                                    </td>
+                                    <th style="width: 25%">Stage</th>
+                                    <td>
+                                        <span t-field="o.state"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Device</th>
+                                    <td>
+                                        <span t-field="o.device_id"/>
+                                    </td>
+                                    <th>Serial Number</th>
+                                    <td>
+                                        <span t-field="o.device_id.serial_number"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Category</th>
+                                    <td>
+                                        <span t-field="o.category_id"/>
+                                    </td>
+                                    <th>Under Warranty</th>
+                                    <td>
+                                        <span t-if="o.device_id.under_warranty">Yes</span>
+                                        <span t-else="">No</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Technician</th>
+                                    <td>
+                                        <span t-field="o.technician_id"/>
+                                    </td>
+                                    <th>Priority</th>
+                                    <td>
+                                        <span t-field="o.priority"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Deadline</th>
+                                    <td>
+                                        <span t-field="o.deadline"/>
+                                    </td>
+                                    <th>Closed Date</th>
+                                    <td>
+                                        <span t-field="o.closed_date"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4>Reported Fault &amp; Notes</h4>
+                        <div class="border p-3">
+                            <p t-if="o.description" t-field="o.description"/>
+                            <p t-else="" class="text-muted">No description provided.
+                            </p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

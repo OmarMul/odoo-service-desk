@@ -16,6 +16,7 @@
         "views/res_partner_views.xml",
         "views/ticket_views.xml",
         "views/menus.xml",
+        "report/repair_report_templates.xml",
     ],
     "demo": [
         "demo/demo.xml",

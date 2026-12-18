@@ -12,7 +12,7 @@ class Device(models.Model):
     serial_number = fields.Char(required=True, index=True)
     category_id = fields.Many2one(
         "service.desk.device.category",
-        string="Categoory",
+        string="Category",
         required=True,
         ondelete="restrict",
     )

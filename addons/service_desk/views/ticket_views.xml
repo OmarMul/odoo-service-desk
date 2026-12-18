@@ -23,7 +23,30 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    <button name="action_assign_technician"
+                            string="Auto-Assign Technician"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state not in ('new', 'assigned')"/>
+                    <button name="action_start_repair"
+                            string="Start Repair"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state not in ('assigned', 'waiting')"/>
+                    <button name="action_wait"
+                            string="Waiting"
+                            type="object"
+                            invisible="state not in ('assigned', 'in_repair')"/>
+                    <button name="action_done"
+                            string="Mark Done"
+                            type="object"
+                            class="btn-success"
+                            invisible="state not in ('in_repair', 'waiting')"/>
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,assigned,in_repair,waiting,done"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -68,10 +91,12 @@
                         <div class="fw-bold">
                             <field name="reference"/> - 
                             
+                            
                             <field name="name"/>
                         </div>
                         <div class="text-muted">
                             <field name="partner_id"/> · 
+                            
                             
                             <field name="device_id"/>
                         </div>

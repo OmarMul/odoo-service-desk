@@ -190,32 +190,32 @@
             <field name="serial_number">SN-TP-0001</field>
             <field name="category_id" ref="cat_laptops"/>
             <field name="partner_id" ref="partner_demo_customer"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=180)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() + timedelta(days=185)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=180)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() + timedelta(days=185)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_demo_phone" model="service.desk.device">
             <field name="name">Pixel 9 Pro</field>
             <field name="serial_number">SN-PX-0002</field>
             <field name="category_id" ref="cat_phones"/>
             <field name="partner_id" ref="partner_demo_customer"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=600)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() - timedelta(days=235)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=600)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() - timedelta(days=235)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_demo_printer" model="service.desk.device">
             <field name="name">LaserJet Pro M404</field>
             <field name="serial_number">SN-LJ-0003</field>
             <field name="category_id" ref="cat_printers"/>
             <field name="partner_id" ref="partner_demo_customer_2"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=200)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() + timedelta(days=165)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=200)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() + timedelta(days=165)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_normal_workstation" model="service.desk.device">
             <field name="name">Latitude 5540</field>
             <field name="serial_number">SN-LT-0010</field>
             <field name="category_id" ref="cat_laptops"/>
             <field name="partner_id" ref="partner_normal_office"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=90)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() + timedelta(days=275)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=90)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() + timedelta(days=275)).strftime('%Y-%m-%d')"/>
         </record>
         <!-- Edge-case devices -->
         <record id="device_gaming_laptop" model="service.desk.device">
@@ -223,55 +223,55 @@
             <field name="serial_number">SN-RG-0004</field>
             <field name="category_id" ref="cat_gaming_laptops"/>
             <field name="partner_id" ref="partner_demo_customer"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=364)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() + timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=364)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() + timedelta(days=1)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_samsung" model="service.desk.device">
             <field name="name">Galaxy S24 Ultra</field>
             <field name="serial_number">SN-SG-0005</field>
             <field name="category_id" ref="cat_samsung"/>
             <field name="partner_id" ref="partner_arabic_company"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=365)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="fields.Date.today().strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=365)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="DateTime.today().strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_tablet" model="service.desk.device">
             <field name="name">iPad Air</field>
             <field name="serial_number">SN-IP-0006</field>
             <field name="category_id" ref="cat_tablets"/>
             <field name="partner_id" ref="partner_arabic_company"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=120)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=120)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_tv" model="service.desk.device">
             <field name="name">Office Monitor 27 inch</field>
             <field name="serial_number">SN-MN-0011</field>
             <field name="category_id" ref="cat_tv_monitors"/>
             <field name="partner_id" ref="partner_no_email"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=150)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() + timedelta(days=580)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=150)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() + timedelta(days=580)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_fridge" model="service.desk.device">
             <field name="name">Smart Fridge</field>
             <field name="serial_number">SN-FR-0007</field>
             <field name="category_id" ref="cat_appliances"/>
             <field name="partner_id" ref="partner_no_email"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=1500)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() - timedelta(days=770)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=1500)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() - timedelta(days=770)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_generic" model="service.desk.device">
             <field name="name">Unidentified Electronic Gadget</field>
             <field name="serial_number">SN-GN-0008</field>
             <field name="category_id" ref="cat_electronics"/>
             <field name="partner_id" ref="partner_special_chars"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=45)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() + timedelta(days=320)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=45)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() + timedelta(days=320)).strftime('%Y-%m-%d')"/>
         </record>
         <record id="device_archived_owner" model="service.desk.device">
             <field name="name">Old Archived Laptop</field>
             <field name="serial_number">SN-AR-0009</field>
             <field name="category_id" ref="cat_laptops"/>
             <field name="partner_id" ref="partner_archived"/>
-            <field name="purchase_date" eval="(fields.Date.today() - timedelta(days=1400)).strftime('%Y-%m-%d')"/>
-            <field name="warranty_expiry" eval="(fields.Date.today() - timedelta(days=670)).strftime('%Y-%m-%d')"/>
+            <field name="purchase_date" eval="(DateTime.today() - timedelta(days=1400)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_expiry" eval="(DateTime.today() - timedelta(days=670)).strftime('%Y-%m-%d')"/>
         </record>
         <!-- ============ TICKETS ============ -->
         <!-- Normal tickets across workflow states -->
@@ -283,7 +283,7 @@
             <field name="technician_id" ref="tech_demo_alex"/>
             <field name="priority">2</field>
             <field name="state">assigned</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_demo_2" model="service.desk.ticket">
             <field name="name">Cracked screen and fast battery drain</field>
@@ -293,7 +293,7 @@
             <field name="technician_id" ref="tech_demo_samira"/>
             <field name="priority">3</field>
             <field name="state">in_repair</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_demo_3" model="service.desk.ticket">
             <field name="name">Paper jam on tray 2</field>
@@ -302,7 +302,7 @@
             <field name="device_id" ref="device_demo_printer"/>
             <field name="priority">1</field>
             <field name="state">new</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_demo_4" model="service.desk.ticket">
             <field name="name">Firmware update request</field>
@@ -320,7 +320,7 @@
             <field name="device_id" ref="device_normal_workstation"/>
             <field name="priority">1</field>
             <field name="state">new</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=6)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=6)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <!-- Edge-case tickets -->
         <record id="ticket_alex_waiting" model="service.desk.ticket">
@@ -331,7 +331,7 @@
             <field name="technician_id" ref="tech_demo_alex"/>
             <field name="priority">1</field>
             <field name="state">waiting</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=5)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=5)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_samira_due_soon" model="service.desk.ticket">
             <field name="name">Phone will not charge</field>
@@ -341,7 +341,7 @@
             <field name="technician_id" ref="tech_demo_samira"/>
             <field name="priority">3</field>
             <field name="state">assigned</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_maya_generic" model="service.desk.ticket">
             <field name="name">Device makes a buzzing noise</field>
@@ -351,7 +351,7 @@
             <field name="technician_id" ref="tech_demo_maya"/>
             <field name="priority">2</field>
             <field name="state">in_repair</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_larry_open_1" model="service.desk.ticket">
             <field name="name">Toner smears on every page</field>
@@ -361,7 +361,7 @@
             <field name="technician_id" ref="tech_demo_larry"/>
             <field name="priority">1</field>
             <field name="state">assigned</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_larry_open_overdue" model="service.desk.ticket">
             <field name="name">Printer offline on the network</field>
@@ -371,7 +371,7 @@
             <field name="technician_id" ref="tech_demo_larry"/>
             <field name="priority">2</field>
             <field name="state">in_repair</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=-1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=-1)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_larry_done_old" model="service.desk.ticket">
             <field name="name">Replaced fuser unit</field>
@@ -381,7 +381,7 @@
             <field name="technician_id" ref="tech_demo_larry"/>
             <field name="priority">0</field>
             <field name="state">done</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=-10)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=-10)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_larry_cancelled" model="service.desk.ticket">
             <field name="name">Cleaning request (cancelled by customer)</field>
@@ -391,7 +391,7 @@
             <field name="technician_id" ref="tech_demo_larry"/>
             <field name="priority">1</field>
             <field name="state">cancelled</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=-3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=-3)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_noor_done" model="service.desk.ticket">
             <field name="name">Keyboard key replacement</field>
@@ -410,7 +410,7 @@
             <field name="technician_id" ref="tech_demo_retired"/>
             <field name="priority">2</field>
             <field name="state">assigned</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=-5)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=-5)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_unassigned_samsung" model="service.desk.ticket">
             <field name="name">Samsung screen flickers</field>
@@ -419,7 +419,7 @@
             <field name="device_id" ref="device_samsung"/>
             <field name="priority">3</field>
             <field name="state">new</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_unassigned_tablet" model="service.desk.ticket">
             <field name="name">Tablet battery swelling</field>
@@ -443,7 +443,7 @@
             <field name="device_id" ref="device_demo_laptop"/>
             <field name="priority">3</field>
             <field name="state">new</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=-2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=-2)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_special_text" model="service.desk.ticket">
             <field name="name">Screen flicker &amp; "ghost" touches &lt;urgent&gt; / O'Brien's unit</field>
@@ -460,7 +460,7 @@
             <field name="device_id" ref="device_gaming_laptop"/>
             <field name="priority">2</field>
             <field name="state">new</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
         <record id="ticket_archived_partner_done" model="service.desk.ticket">
             <field name="name">Battery replacement (customer archived since)</field>
@@ -470,7 +470,7 @@
             <field name="technician_id" ref="tech_demo_alex"/>
             <field name="priority">0</field>
             <field name="state">done</field>
-            <field name="deadline" eval="(fields.Datetime.now() + timedelta(days=-400)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="deadline" eval="(DateTime.now() + timedelta(days=-400)).strftime('%Y-%m-%d %H:%M:%S')"/>
         </record>
     </data>
 </odoo>
