@@ -29,4 +29,14 @@
               parent="menu_service_desk_config"
               action="action_device_category"
               sequence="10"/>
+    <menuitem id="menu_service_desk_reporting"
+              name="Reporting"
+              parent="menu_service_desk_root"
+              sequence="50"
+              groups="group_service_desk_customer_service,group_service_desk_technician,group_service_desk_manager"/>
+    <menuitem id="menu_service_desk_ticket_report"
+              name="Ticket Analytics"
+              parent="menu_service_desk_reporting"
+              action="action_ticket_report"
+              sequence="10"/>
 </odoo>

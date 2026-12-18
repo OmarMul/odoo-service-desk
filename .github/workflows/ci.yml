@@ -1,34 +1,34 @@
 name: CI
 
 on:
-    push:
-        branches: [main]
-    pull_request:
-        branches: [main]
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-    odoo-tests:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
+  odoo-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-            - name: Start PostgreSQL
-              run: docker compose up -d db
+      - name: Start PostgreSQL
+        run: docker compose up -d db
 
-            - name: Wait for PostgreSQL
-              run: |
-                  for i in $(seq 1 30); do
-                    if docker compose exec -T db pg_isready -U odoo -d postgres; then
-                      exit 0
-                    fi
-                    sleep 2
-                  done
-                  exit 1
+      - name: Wait for PostgreSQL
+        run: |
+          for i in $(seq 1 30); do
+            if docker compose exec -T db pg_isready -U odoo -d postgres; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
 
-            - name: Run Odoo module tests
-              run: |
-                  docker compose run --rm web odoo -d ci_test -i service_desk --test-tags /service_desk --without-demo=all --stop-after-init
+      - name: Run Odoo module tests
+        run: |
+          docker compose run --rm web odoo -d ci_test -i service_desk --db-filter=^ci_test$ --test-tags /service_desk --without-demo --stop-after-init
 
-            - name: Tear down
-              if: always()
-              run: docker compose down -v
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

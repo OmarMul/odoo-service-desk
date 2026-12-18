@@ -69,3 +69,12 @@ class TestSecurity(ServiceDeskCase):
             .create({"name": "Manager Category"})
         )
         self.assertTrue(mgr_cat.exists())
+
+    def test_technician_report_access_and_menu(self):
+        Report = self.env["service.desk.ticket.report"].with_user(self.user_tech_a)
+        rows = Report.search([("ticket_id", "in", [self.ticket_a.id, self.ticket_b.id])])
+        self.assertEqual(rows.mapped("ticket_id"), self.ticket_a)
+
+        reporting_menu = self.env.ref("service_desk.menu_service_desk_reporting")
+        tech_group = self.env.ref("service_desk.group_service_desk_technician")
+        self.assertIn(tech_group, reporting_menu.group_ids)

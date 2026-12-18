@@ -19,6 +19,7 @@ services:
     image: odoo:20.0
     container_name: odoo_service_desk_web
     restart: unless-stopped
+    command: ["odoo", "--db-filter=${ODOO_DB_FILTER:-.*}"]
     depends_on:
       db:
         condition: service_healthy
@@ -30,6 +31,8 @@ services:
       PORT: 5432
       USER: ${POSTGRES_USER:-odoo}
       PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
     volumes:
       - odoo-web-data:/var/lib/odoo
       - ./config/odoo.conf:/etc/odoo/odoo.conf

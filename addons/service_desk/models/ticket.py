@@ -1,3 +1,5 @@
+import logging
+import os
 from datetime import timedelta
 
 from odoo import api, fields, models
@@ -5,6 +7,9 @@ from odoo.exceptions import UserError
 from odoo.tools.translate import _
 
 from ..services.assignment import TechnicianAssigner
+from ..services.telegram_client import TelegramClient, TelegramClientError
+
+_logger = logging.getLogger(__name__)
 
 ALLOWED_TRANSITIONS = {
     "new": {"assigned", "cancelled"},
@@ -21,6 +26,8 @@ PRIORITY_SLA_HOURS = {
     "2": 24,   # High: 1 day
     "3": 4,    # Urgent: 4 hours
 }
+
+MAX_NOTIFY_RETRIES = 3
 
 class ServiceTicket(models.Model):
     _name = "service.desk.ticket"
@@ -87,6 +94,18 @@ class ServiceTicket(models.Model):
     closed_date = fields.Datetime(readonly=True, copy=False)
     is_overdue = fields.Boolean(compute="_compute_is_overdue")
 
+
+    telegram_update_id = fields.Char(index=True, copy=False, readonly=True)
+    telegram_chat_id = fields.Char(index=True, copy=False, readonly=True)
+    notify_pending = fields.Boolean(default=False, copy=False)
+    notify_retries = fields.Integer(default=0, copy=False)
+    notify_last_error = fields.Char(copy=False, readonly=True)
+
+    _telegram_update_uniq = models.Constraint(
+        "UNIQUE(telegram_update_id)",
+        "Duplicate Telegram update ID.",
+    )
+
     @api.depends("deadline", "state")
     def _compute_is_overdue(self):
         now = fields.Datetime.now()
@@ -128,6 +147,7 @@ class ServiceTicket(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
+        to_notify = self.env["service.desk.ticket"]
         if "state" in vals:
             target = vals["state"]
             for ticket in self:
@@ -145,9 +165,22 @@ class ServiceTicket(models.Model):
                             _("Assign a technician before moving %s to Assigned.")
                             % ticket.reference
                         )
+                    if "notify_pending" not in vals and (
+                        vals.get("telegram_chat_id") or ticket.telegram_chat_id
+                    ):
+                        to_notify |= ticket
             if target == "done" and "closed_date" not in vals:
                 vals = {**vals, "closed_date": fields.Datetime.now()}
-        return super().write(vals)
+        result = super().write(vals)
+        if to_notify:
+            to_notify.write(
+                {
+                    "notify_pending": True,
+                    "notify_retries": 0,
+                    "notify_last_error": False,
+                }
+            )
+        return result
 
     def action_assign_technician(self):
         assigner = TechnicianAssigner(self.env)
@@ -165,3 +198,56 @@ class ServiceTicket(models.Model):
 
     def action_cancel(self):
         self.write({"state": "cancelled"})
+
+
+    @api.model
+    def _get_telegram_bot_token(self):
+        return(
+            self.env["ir.config_parameter"].sudo().get_str("service_desk.telegram_bot_token") or os.environ.get("TELEGRAM_BOT_TOKEN", "")
+        )
+
+    @api.model
+    def _cron_send_telegram_notifications(self,  max_retries=MAX_NOTIFY_RETRIES):
+        token = self._get_telegram_bot_token()
+        if not token:
+            _logger.info("Skipping Telegram notifications: bot token not set.")
+            return
+
+        pending = self.search(
+            [
+                ("notify_pending", "=", True),
+                ("telegram_chat_id", "!=", False),
+                ("notify_retries", "<", max_retries),
+            ],
+            limit=50,
+        )
+        if not pending:
+            return
+
+        
+        client = TelegramClient(token)
+        state_labels = dict(self._fields["state"].selection)
+
+        for ticket in pending:
+            stage = state_labels.get(ticket.state, ticket.state)
+            text = (
+                f"Ticket {ticket.reference} ({ticket.name}) "
+                f"is now: {stage}."
+            )
+            try:
+                client.send_message(ticket.telegram_chat_id, text)
+                ticket.write(
+                    {
+                        "notify_pending": False,
+                        "notify_last_error": False,
+                    }
+                )
+            except TelegramClientError as exc:
+                retries = ticket.notify_retries + 1
+                ticket.write(
+                    {
+                        "notify_retries": retries,
+                        "notify_pending": retries < max_retries,
+                        "notify_last_error": str(exc)[:250],
+                    }
+                )

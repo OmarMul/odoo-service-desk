@@ -11,3 +11,6 @@ access_device_manager,device manager,service.desk.device,service_desk.group_serv
 access_ticket_cs,ticket customer service,service.desk.ticket,service_desk.group_service_desk_customer_service,crud,
 access_ticket_tech,ticket technician own,service.desk.ticket,service_desk.group_service_desk_technician,ru,"[('technician_id.user_id', '=', user.id)]"
 access_ticket_manager,ticket manager,service.desk.ticket,service_desk.group_service_desk_manager,crud,
+access_ticket_report_cs,ticket.report customer service,service.desk.ticket.report,service_desk.group_service_desk_customer_service,r,
+access_ticket_report_tech,ticket.report technician,service.desk.ticket.report,service_desk.group_service_desk_technician,r,"[('technician_id.user_id', '=', user.id)]"
+access_ticket_report_manager,ticket.report manager,service.desk.ticket.report,service_desk.group_service_desk_manager,r,
