@@ -5,7 +5,7 @@
     "summary": "Repair service desk ticket management",
     "author": "Omar Yasser",
     "license": "Other OSI approved licence",
-    "depends": ["base"],
+    "depends": ["base", "web"],
     "data": [
         "security/groups.xml",
         "security/ir.access.csv",
@@ -20,6 +20,13 @@
         "report/repair_report_templates.xml",
         "views/menus.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "service_desk/static/src/dashboard/dashboard.js",
+            "service_desk/static/src/dashboard/dashboard.xml",
+            "service_desk/static/src/dashboard/dashboard.scss",
+        ],
+    },
     "demo": [
         "demo/demo.xml",
     ],

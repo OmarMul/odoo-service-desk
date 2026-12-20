@@ -19,6 +19,21 @@ class ResPartner(models.Model):
 
     @api.depends("device_ids", "ticket_ids")
     def _compute_service_counts(self):
+        device_counts = {}
+        ticket_counts = {}
+        if self.ids:
+            device_rows = self.env["service.desk.device"]._read_group(
+                domain=[("partner_id", "in", self.ids)],
+                groupby=["partner_id"],
+                aggregates=["__count"],
+            )
+            ticket_rows = self.env["service.desk.ticket"]._read_group(
+                domain=[("partner_id", "in", self.ids)],
+                groupby=["partner_id"],
+                aggregates=["__count"],
+            )
+            device_counts = {partner.id: count for partner, count in device_rows}
+            ticket_counts = {partner.id: count for partner, count in ticket_rows}
         for partner in self:
-            partner.device_count = len(partner.device_ids)
-            partner.ticket_count = len(partner.ticket_ids)
+            partner.device_count = device_counts.get(partner.id, 0)
+            partner.ticket_count = ticket_counts.get(partner.id, 0)

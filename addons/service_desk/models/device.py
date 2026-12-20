@@ -51,8 +51,16 @@ class Device(models.Model):
 
     @api.depends("ticket_ids")
     def _compute_ticket_count(self):
+        counts = {}
+        if self.ids:
+            rows = self.env["service.desk.ticket"]._read_group(
+                domain=[("device_id", "in", self.ids)],
+                groupby=["device_id"],
+                aggregates=["__count"],
+            )
+            counts = {device.id: count for device, count in rows}
         for device in self:
-            device.ticket_count = len(device.ticket_ids)
+            device.ticket_count = counts.get(device.id, 0)
 
     @api.constrains("purchase_date", "warranty_expiry")
     def _check_warranty_dates(self):

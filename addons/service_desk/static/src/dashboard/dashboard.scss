@@ -1,0 +1,48 @@
+.o_service_desk_dashboard {
+    background-color: var(--o-view-background-color, #f8f9fa);
+
+    .sd-kpi-card {
+        background-color: var(--o-view-background-color, #ffffff);
+        cursor: pointer;
+        border-left-width: 4px !important;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        &.sd-kpi-primary {
+            border-left-color: var(--o-brand-primary, #714b67) !important;
+        }
+
+        &.sd-kpi-danger {
+            border-left-color: #dc3545 !important;
+        }
+
+        &.sd-kpi-warning {
+            border-left-color: #f59e0b !important;
+        }
+
+        &.sd-kpi-success {
+            border-left-color: #198754 !important;
+        }
+    }
+
+    .sd-kpi-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .sd-kpi-value {
+        font-size: 2.25rem;
+        line-height: 1.2;
+        margin: 0.25rem 0;
+    }
+
+    .sd-tech-row {
+        cursor: pointer;
+    }
+}

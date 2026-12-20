@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="service_desk.Dashboard">
+        <div class="o_service_desk_dashboard h-100 overflow-auto p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-0 fw-bold">Service Desk Dashboard</h2>
+                    <small class="text-muted">Live repair ticket overview</small>
+                </div>
+                <button class="btn btn-secondary"
+                        t-att-disabled="this.state.loading"
+                        t-on-click="() => this.loadData()">
+                    <i class="fa fa-refresh me-1"/>
+                    Refresh
+                
+                </button>
+            </div>
+            <t t-if="this.state.error">
+                <div class="alert alert-danger" role="alert">
+                    <t t-out="this.state.error"/>
+                </div>
+            </t>
+            <t t-if="this.state.loading">
+                <div class="text-muted py-5 text-center">Loading dashboard…
+                </div>
+            </t>
+            <t t-else="">
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="sd-kpi-card sd-kpi-primary p-3 rounded border"
+                             role="button"
+                             t-on-click="() => this.openOpenTickets()">
+                            <div class="sd-kpi-label text-muted">Open Tickets
+                            </div>
+                            <div class="sd-kpi-value fw-bold"
+                                 t-out="this.state.data.open_count"/>
+                            <div class="sd-kpi-hint text-muted small">Click to view list
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="sd-kpi-card sd-kpi-danger p-3 rounded border"
+                             role="button"
+                             t-on-click="() => this.openOverdueTickets()">
+                            <div class="sd-kpi-label text-muted">Overdue
+                            </div>
+                            <div class="sd-kpi-value fw-bold text-danger"
+                                 t-out="this.state.data.overdue_count"/>
+                            <div class="sd-kpi-hint text-muted small">Click to view list
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="sd-kpi-card sd-kpi-warning p-3 rounded border"
+                             role="button"
+                             t-on-click="() => this.openUnassignedTickets()">
+                            <div class="sd-kpi-label text-muted">Unassigned
+                            </div>
+                            <div class="sd-kpi-value fw-bold text-warning"
+                                 t-out="this.state.data.unassigned_count"/>
+                            <div class="sd-kpi-hint text-muted small">Click to view list
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="sd-kpi-card sd-kpi-success p-3 rounded border"
+                             role="button"
+                             t-on-click="() => this.openDoneTickets()">
+                            <div class="sd-kpi-label text-muted">Done
+                            </div>
+                            <div class="sd-kpi-value fw-bold text-success"
+                                 t-out="this.state.data.done_count"/>
+                            <div class="sd-kpi-hint text-muted small">Click to view list
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card border">
+                    <div class="card-header fw-bold">Open Tickets by Technician
+                    </div>
+                    <t t-if="!this.state.data.per_technician.length">
+                        <div class="card-body text-muted">
+                            No open tickets are currently assigned to technicians.
+                        
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Technician</th>
+                                        <th class="text-end">Open</th>
+                                        <th class="text-end">Overdue</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="this.state.data.per_technician"
+                                       t-as="tech"
+                                       t-key="tech.id">
+                                        <tr class="sd-tech-row"
+                                            role="button"
+                                            t-on-click="() => this.openTechnicianTickets(tech)">
+                                            <td class="fw-medium" t-out="tech.name"/>
+                                            <td class="text-end">
+                                                <span class="badge text-bg-primary"
+                                                      t-out="tech.open_count"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-if="tech.overdue_count"
+                                                      class="badge text-bg-danger"
+                                                      t-on-click.stop="() => this.openTechnicianOverdue(tech)"
+                                                      t-out="tech.overdue_count"/>
+                                                <span t-else="" class="text-muted">0</span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

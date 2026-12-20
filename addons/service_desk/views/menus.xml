@@ -34,6 +34,15 @@
               parent="menu_service_desk_root"
               sequence="50"
               groups="group_service_desk_customer_service,group_service_desk_technician,group_service_desk_manager"/>
+    <record id="action_service_desk_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">service_desk.dashboard</field>
+    </record>
+    <menuitem id="menu_service_desk_dashboard"
+              name="Dashboard"
+              parent="menu_service_desk_root"
+              action="action_service_desk_dashboard"
+              sequence="5"/>
     <menuitem id="menu_service_desk_ticket_report"
               name="Ticket Analytics"
               parent="menu_service_desk_reporting"

@@ -41,7 +41,17 @@ class Technician(models.Model):
     
     @api.depends("ticket_ids.state")
     def _compute_active_ticket_count(self):
-        for tech in self:
-            tech.active_ticket_count = len(
-                tech.ticket_ids.filtered(lambda t: t.state not in ("done", "cancelled"))
+        counts = {}
+        if self.ids:
+            rows = self.env["service.desk.ticket"]._read_group(
+                domain=[
+                    ("technician_id", "in", self.ids),
+                    ("state", "not in", ("done", "cancelled")),
+                ],
+                groupby=["technician_id"],
+                aggregates=["__count"],
             )
+            counts = {tech.id: count for tech, count in rows}
+
+        for tech in self:
+            tech.active_ticket_count = counts.get(tech.id, 0)

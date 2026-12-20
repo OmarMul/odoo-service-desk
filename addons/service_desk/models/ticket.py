@@ -46,12 +46,14 @@ class ServiceTicket(models.Model):
         "res.partner",
         string="Customer",
         required=True,
+        index=True,
         ondelete="restrict",
     )
     device_id = fields.Many2one(
         "service.desk.device",
         string="Device",
         required=True,
+        index=True,
         domain="[('partner_id', '=', partner_id)]",
         ondelete="restrict",
     )
@@ -59,6 +61,7 @@ class ServiceTicket(models.Model):
         "service.desk.device.category",
         related="device_id.category_id",
         store=True,
+        index=True,
         readonly=True,
     )
     technician_id = fields.Many2one(
@@ -105,6 +108,13 @@ class ServiceTicket(models.Model):
         "UNIQUE(telegram_update_id)",
         "Duplicate Telegram update ID.",
     )
+    _open_deadline_idx = models.Index(
+        "(deadline) WHERE state NOT IN ('done', 'cancelled')"
+    )
+    _open_technician_idx = models.Index(
+        "(technician_id) WHERE state NOT IN ('done', 'cancelled')"
+    )
+    _priority_id_idx = models.Index("(priority DESC, id DESC)")
 
     @api.depends("deadline", "state")
     def _compute_is_overdue(self):
@@ -251,3 +261,71 @@ class ServiceTicket(models.Model):
                         "notify_last_error": str(exc)[:250],
                     }
                 )
+
+    @api.model
+    def get_dashboard_data(self):
+        """Return live KPI counts and per-technician breakdown in 4 queries."""
+        now = fields.Datetime.now()
+        now_str = fields.Datetime.to_string(now)
+        open_domain = [("state", "not in", ("done", "cancelled"))]
+        overdue_domain = [
+            ("state", "not in", ("done", "cancelled")),
+            ("deadline", "!=", False),
+            ("deadline", "<", now_str),
+        ]
+
+        state_rows = self._read_group(
+            domain=[],
+            groupby=["state"],
+            aggregates=["__count"],
+        )
+        state_counts = {state: count for state, count in state_rows}
+        open_count = sum(
+            count
+            for state, count in state_counts.items()
+            if state not in ("done", "cancelled")
+        )
+        done_count = state_counts.get("done", 0)
+        overdue_count = self.search_count(overdue_domain)
+
+        tech_open_rows = self._read_group(
+            domain=open_domain,
+            groupby=["technician_id"],
+            aggregates=["__count"],
+        )
+        tech_overdue_rows = self._read_group(
+            domain=overdue_domain,
+            groupby=["technician_id"],
+            aggregates=["__count"],
+        )
+        overdue_map = {
+            (tech.id if tech else False): count
+            for tech, count in tech_overdue_rows
+        }
+
+        unassigned_count = 0
+        per_technician = []
+        for tech, count in tech_open_rows:
+            if not tech:
+                unassigned_count = count
+                continue
+            per_technician.append(
+                {
+                    "id": tech.id,
+                    "name": tech.name,
+                    "open_count": count,
+                    "overdue_count": overdue_map.get(tech.id, 0),
+                }
+            )
+        per_technician.sort(
+            key=lambda r: (-r["overdue_count"], -r["open_count"], r["name"])
+        )
+
+        return {
+            "now": now_str,
+            "open_count": open_count,
+            "overdue_count": overdue_count,
+            "unassigned_count": unassigned_count,
+            "done_count": done_count,
+            "per_technician": per_technician,
+        }
