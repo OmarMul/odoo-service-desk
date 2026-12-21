@@ -41,11 +41,13 @@ Small and mid-sized repair shops often track broken devices across spreadsheets,
 
 Benchmarked on Odoo 20.0 + PostgreSQL 16 (full SQL plans and methodology in [docs/performance.md](docs/performance.md)):
 
-| Query / Screen                    |    Before |    After | Buffers (Before → After)        |           Speedup |
-| --------------------------------- | --------: | -------: | -------------------------------- | ----------------: |
-| Overdue count                     | 16.824 ms | 2.235 ms | `hit=1848` → `hit=39`       |   **7.5×** |
-| Per-technician open workload      | 17.637 ms | 5.789 ms | `hit=1848` → `hit=63`       |   **3.0×** |
+| Query / Screen | Before | After | Buffers (Before → After) | Speedup |
+| --- | ---: | ---: | --- | ---: |
+| Overdue count | 16.824 ms | 2.235 ms | `hit=1848` → `hit=39` | **7.5×** |
+| Per-technician open workload | 17.637 ms | 5.789 ms | `hit=1848` → `hit=63` | **3.0×** |
 | Ticket list page 1 (`LIMIT 80`) | 18.599 ms | 0.114 ms | `hit=1893` → `hit=4 read=1` | **163.1×** |
+| Technicians list (`active_ticket_count`) | 526.49 ms (12 queries) | 12.16 ms (2 queries) | — | **43.3×** |
+| Dashboard (`get_dashboard_data`) | 56.44 ms (5 queries) | 32.58 ms (5 queries) | — | **1.7×** |
 
 ---
 
@@ -62,26 +64,25 @@ See [docs/design.md](docs/design.md) for:
 
 ## Screenshots
 
-Screenshots belong in [docs/screenshots/](docs/screenshots/). See [docs/screenshots/README.md](docs/screenshots/README.md) for the capture checklist.
-
 ### Service Desk Dashboard (100,000+ tickets)
 
 ![Service Desk Dashboard](docs/screenshots/dashboard.png)
 
-<!-- Once captured, uncomment and verify filenames:
-![Service Desk Dashboard](docs/screenshots/dashboard.png)
 ### Ticket Kanban Board
+
 ![Ticket Kanban Board](docs/screenshots/ticket_kanban.png)
 
 ### Ticket Form View
+
 ![Ticket Form View](docs/screenshots/ticket_form.png)
 
 ### SQL Ticket Analytics (Pivot View)
+
 ![Ticket Analytics Pivot](docs/screenshots/analytics_pivot.png)
 
 ### Repair Report (QWeb PDF Preview)
+
 ![PDF Repair Report](docs/screenshots/repair_report_pdf.png)
--->
 
 ---
 

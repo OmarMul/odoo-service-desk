@@ -13,8 +13,8 @@
 | Overdue count (`state NOT IN ('done','cancelled') AND deadline < NOW()`) | 16.824 ms | 2.235 ms | `hit=1848` → `hit=39` | `Seq Scan` → `Index Only Scan` (`service_desk_ticket_open_deadline_idx`) | **7.5x** |
 | Per-technician open workload (`GROUP BY technician_id`) | 17.637 ms | 5.789 ms | `hit=1848` → `hit=63` | `HashAggregate` → `Seq Scan` → `GroupAggregate` → `Index Only Scan` (`service_desk_ticket_open_technician_idx`) | **3.0x** |
 | Ticket list page 1 (`ORDER BY priority DESC, id DESC LIMIT 80`) | 18.599 ms | 0.114 ms | `hit=1893` → `hit=4 read=1` | `Gather Merge` + `Sort` + `Parallel Seq Scan` → `Index Scan` (`service_desk_ticket_priority_id_idx`) | **163.1x** |
-| Technicians list (`active_ticket_count` compute) | TBD ms (TBD queries) | TBD ms (TBD queries) | — | N+1 loop → 1 `_read_group` (not yet profiled in UI) | TBDx |
-| Dashboard (`get_dashboard_data`) | TBD ms | TBD ms | — | 4 grouped/indexed queries (not yet profiled in UI) | TBDx |
+| Technicians list (`active_ticket_count` compute) | 526.49 ms (12 queries) | 12.16 ms (2 queries) | — | Naive `One2many` loop → 1 `search` + 1 `_read_group` (5 active technicians) | **43.3x** |
+| Dashboard (`get_dashboard_data`) | 56.44 ms (5 queries) | 32.58 ms (5 queries) | — | Unindexed `Seq Scan` → indexed (4 ticket queries + 1 batched technician read) | **1.7x** |
 
 > **Note on buffers:** The table is ~1,848 pages (~14.4 MB) and fully warm in RAM. The massive reduction in pages read (`1,848 → 39`, `1,848 → 63`, `1,893 → 5`) means these gains will be even larger on cold caches or larger tables.
 
@@ -28,6 +28,19 @@
 2. Ran `VACUUM ANALYZE service_desk_ticket;` after upgrading so PostgreSQL's visibility map enabled `Index Only Scan`.
 3. Replaced Python `len(record.ticket_ids...)` loops with batched `_read_group` calls in `technician.py`, `device.py`, and `res_partner.py`.
 4. Built `get_dashboard_data()` using 4 grouped/count queries (`_read_group` + `search_count`) instead of fetching records into Python.
+
+## ORM Profiling Notes (`odoo shell`, `service_desk_demo`)
+
+Measured via `odoo shell -d service_desk_demo --no-http` on the same 100,023-ticket table (warm cache, median of 5 runs after 1 warmup; 3 runs for the slow `One2many` loop) with `env.invalidate_all()` before every run:
+
+- **Technicians list (`active_ticket_count`):**
+  - *Before (simulated naive `One2many` loop `len(tech.ticket_ids.filtered(...))` across 5 active technicians):* min `525.78 ms`, median `526.49 ms`, avg `551.52 ms`, **12 SQL queries** (scales O(N) with technicians).
+  - *After (current batched `_read_group` in `technician.py`):* min `12.07 ms`, median `12.16 ms`, avg `12.15 ms`, **2 SQL queries** (1 `service_desk_technician` search + 1 grouped `service_desk_ticket` count; scales O(1) with technicians).
+  - Both returned identical counts (`{1: 10001, 2: 10002, 3: 10002, 4: 10002, 5: 10000}`).
+- **Dashboard (`get_dashboard_data`):**
+  - *Before (PostgreSQL `enable_indexscan`, `enable_indexonlyscan`, and `enable_bitmapscan` set `off` locally in transaction):* min `56.11 ms`, median `56.44 ms`, avg `56.47 ms`, **5 SQL queries**.
+  - *After (current indexes enabled):* min `32.18 ms`, median `32.58 ms`, avg `32.81 ms`, **5 SQL queries** (4 ticket queries — `state` group, overdue count, open-by-technician group, overdue-by-technician group — plus 1 batched `service_desk_technician` read for technician names on cold cache).
+  - Output verified: `open=55015`, `overdue=23579`, `unassigned=5007`, `done=30006`.
 
 ## Tests
 
