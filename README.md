@@ -64,6 +64,8 @@ See [docs/design.md](docs/design.md) for:
 
 ## Screenshots
 
+Screenshots belong in [docs/screenshots/](docs/screenshots/).
+
 ### Service Desk Dashboard (100,000+ tickets)
 
 ![Service Desk Dashboard](docs/screenshots/dashboard.png)
